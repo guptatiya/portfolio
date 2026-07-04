@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Tiya Gupta | Portfolio</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            background: #0f172a;
+            color: white;
+        }
+        /* Navigation */
+        
+        header {
+            position: fixed;
+            width: 100%;
+            top: 0;
+            background: rgba(15, 23, 42, .95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+        }
+        
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 8%;
+        }
+        
+        .logo {
+            font-size: 28px;
+            font-weight: 700;
+            color: #38bdf8;
+        }
+        
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 30px;
+        }
+        
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            transition: .3s;
+        }
+        
+        .nav-links a:hover {
+            color: #38bdf8;
+        }
+        
+        .menu {
+            display: none;
+            font-size: 28px;
+            cursor: pointer;
+        }
+        /* Hero */
+        
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 120px 8%;
+            gap: 50px;
+            flex-wrap: wrap;
+        }
+        
+        .hero-text {
+            flex: 1;
+        }
+        
+        .hero-text h3 {
+            color: #38bdf8;
+            margin-bottom: 10px;
+        }
+        
+        .hero-text h1 {
+            font-size: 60px;
+        }
+        
+        .hero-text h2 {
+            margin: 15px 0;
+            color: #94a3b8;
+        }
+        
+        .hero-text p {
+            line-height: 1.8;
+            max-width: 600px;
+            margin-bottom: 30px;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 14px 28px;
+            background: #38bdf8;
+            color: white;
+            text-decoration: none;
+            border-radius: 30px;
+            transition: .3s;
+        }
+        
+        .btn:hover {
+            background: #0ea5e9;
+        }
+        
+        .hero-img {
+            flex: 1;
+            text-align: center;
+        }
+        
+        .hero-img img {
+            width: 320px;
+            border-radius: 50%;
+            border: 6px solid #38bdf8;
+        }
+        /* Sections */
+        
+        section {
+            padding: 80px 8%;
+        }
+        
+        .title {
+            text-align: center;
+            font-size: 40px;
+            margin-bottom: 50px;
+        }
+        /* Skills */
+        
+        .skills {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 25px;
+        }
+        
+        .skill {
+            background: #1e293b;
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            transition: .3s;
+        }
+        
+        .skill:hover {
+            transform: translateY(-8px);
+        }
+        
+        .skill h3 {
+            color: #38bdf8;
+            margin-bottom: 10px;
+        }
+        /* Projects */
+        
+        .projects {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+        
+        .project {
+            background: #1e293b;
+            padding: 25px;
+            border-radius: 15px;
+            transition: .3s;
+        }
+        
+        .project:hover {
+            transform: scale(1.04);
+        }
+        
+        .project h3 {
+            color: #38bdf8;
+            margin-bottom: 15px;
+        }
+        /* Contact */
+        
+        .contact {
+            text-align: center;
+        }
+        
+        .contact p {
+            margin: 15px 0;
+        }
+        
+        .contact a {
+            color: #38bdf8;
+            text-decoration: none;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 25px;
+            background: #111827;
+            color: #94a3b8;
+        }
+        /* Mobile */
+        
+        @media(max-width:768px) {
+            .hero {
+                text-align: center;
+            }
+            .hero-text h1 {
+                font-size: 42px;
+            }
+            .hero-img img {
+                width: 220px;
+            }
+            .menu {
+                display: block;
+            }
+            .nav-links {
+                position: absolute;
+                top: 70px;
+                left: -100%;
+                width: 100%;
+                background: #111827;
+                flex-direction: column;
+                text-align: center;
+                padding: 20px;
+                transition: .4s;
+            }
+            .nav-links.active {
+                left: 0;
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <header>
+
+        <nav>
+
+            <div class="logo">Tiya.</div>
+
+            <div class="menu" onclick="toggleMenu()">☰</div>
+
+            <ul class="nav-links">
+
+                <li><a href="#home">Home</a></li>
+
+                <li><a href="#skills">Skills</a></li>
+
+                <li><a href="#projects">Projects</a></li>
+
+                <li><a href="#contact">Contact</a></li>
+
+            </ul>
+
+        </nav>
+
+    </header>
+
+    <!-- HOME -->
+
+    <section class="hero" id="home">
+
+        <div class="hero-text">
+
+            <h3>Hello, I'm</h3>
+
+            <h1>Tiya Gupta</h1>
+
+            <h2>Aspiring Software Developer</h2>
+            <p>
+
+                I'm currently pursuing B.Tech in Information Technology (2nd Year). I love building responsive websites and learning new technologies. My goal is to become a skilled Software Developer and create impactful digital experiences.
+
+            </p>
+
+            <a href="#projects" class="btn">View Projects</a>
+
+        </div>
+
+        <div class="hero-img">
+
+            <img src="" alt="">
+
+        </div>
+
+    </section>
+
+    <!-- SKILLS -->
+
+    <section id="skills">
+
+        <h2 class="title">Skills</h2>
+
+        <div class="skills">
+
+            <div class="skill">
+
+                <h3>C</h3>
+
+                <p>Good understanding of programming fundamentals.</p>
+
+            </div>
+
+            <div class="skill">
+
+                <h3>C++</h3>
+
+                <p>Object-Oriented Programming and problem solving.</p>
+
+            </div>
+
+            <div class="skill">
+
+                <h3>HTML</h3>
+
+                <p>Responsive and semantic webpage development.</p>
+
+            </div>
+
+            <div class="skill">
+
+                <h3>CSS</h3>
+
+                <p>Modern UI design with Flexbox and Grid.</p>
+
+            </div>
+
+            <div class="skill">
+
+                <h3>Frontend Development</h3>
+
+                <p>Responsive websites with attractive user interfaces.</p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- PROJECTS -->
+
+    <section id="projects">
+
+        <h2 class="title">Projects</h2>
+
+        <div class="projects">
+
+            <div class="project">
+
+                <h3>Personal Portfolio</h3>
+
+                <p>
+
+                    A responsive portfolio website built using HTML, CSS, and JavaScript.
+
+                </p>
+
+            </div>
+
+            <div class="project">
+
+                <h3>Landing Page</h3>
+
+                <p>
+
+                    A modern landing page with responsive design and animations.
+
+                </p>
+
+            </div>
+
+            <div class="project">
+
+                <h3>Student Registration Form</h3>
+
+                <p>
+
+                    A responsive form with HTML and CSS.
+
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- CONTACT -->
+
+    <section id="contact">
+
+        <h2 class="title">Contact Me</h2>
+
+        <div class="contact">
+
+            <p><strong>Name:</strong> Tiya Gupta</p>
+
+            <p>
+                <strong>Email:</strong>
+                <a href="mailto:tiya.recbanda@gmail.com">tiya.recbanda@gmail.com</a>
+            </p>
+
+            <p><strong>Location:</strong> India</p>
+
+            <p>
+
+                Let's connect and build something amazing!
+
+            </p>
+
+            <a href="mailto:youremail@gmail.com">Send Email</a>
+
+        </div>
+
+    </section>
+
+    <footer>
+
+        © 2026 Tiya Gupta | All Rights Reserved
+
+    </footer>
+
+    <script>
+        function toggleMenu() {
+            document.querySelector(".nav-links").classList.toggle("active");
+        }
+
+        document.querySelectorAll(".nav-links a").forEach(link => {
+            link.addEventListener("click", () => {
+                document.querySelector(".nav-links").classList.remove("active");
+            });
+        });
+    </script>
+
+</body>
+
+</html>
